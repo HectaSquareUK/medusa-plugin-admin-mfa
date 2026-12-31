@@ -1,0 +1,86 @@
+{
+  "name": "@hectasquare/medusa-plugin-admin-mfa",
+  "version": "1.0.0",
+  "description": "Mandatory Admin MFA (2FA) plugin for Medusa v2.12+ with RFC 6238 TOTP (Google Authenticator / Authy / 1Password), hashed single-use recovery codes, identity-scoped lockout, replay protection, and immutable audit logging for Amazon SP-API DPP compliance. Mirrors Medusa 2.16 /auth/mfa/* API contract.",
+  "author": "HectaSquare Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HectaSquareUK/medusa-plugin-admin-mfa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HectaSquareUK/medusa-plugin-admin-mfa/issues"
+  },
+  "homepage": "https://github.com/HectaSquareUK/medusa-plugin-admin-mfa#readme",
+  "keywords": [
+    "medusa",
+    "medusa-v2",
+    "medusa-plugin",
+    "mfa",
+    "2fa",
+    "totp",
+    "security",
+    "amazon-sp-api",
+    "admin"
+  ],
+  "main": ".medusa/server/src/index.js",
+  "module": ".medusa/server/src/index.js",
+  "types": ".medusa/server/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./.medusa/server/src/index.d.ts",
+      "import": "./.medusa/server/src/index.js",
+      "require": "./.medusa/server/src/index.js",
+      "default": "./.medusa/server/src/index.js"
+    },
+    "./package.json": "./package.json",
+    "./admin": {
+      "types": "./.medusa/server/src/admin/index.d.ts",
+      "import": "./.medusa/server/src/admin/index.js",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    },
+    "./.medusa/server/src/*": "./.medusa/server/src/*",
+    "./.medusa/server/*": "./.medusa/server/*",
+    "./*": "./*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    ".medusa/server",
+    "src",
+    "sql",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "zod": "^3.23.8"
+  },
+  "peerDependencies": {
+    "@medusajs/admin-sdk": "^2.12.0",
+    "@medusajs/framework": "^2.12.0",
+    "@medusajs/icons": "^2.12.0",
+    "@medusajs/js-sdk": "^2.12.0",
+    "@medusajs/medusa": "^2.12.0",
+    "@medusajs/ui": "^4.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@medusajs/admin-sdk": "^2.12.4",
+    "@medusajs/framework": "^2.12.4",
+    "@medusajs/icons": "^2.13.1",
+    "@medusajs/ui": "^4.1.1",
+    "@types/node": "^20.17.10",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.2"
+  }
+}
