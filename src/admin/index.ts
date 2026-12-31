@@ -2,7 +2,13 @@ import { ShieldCheck } from "@medusajs/icons"
 import SecurityMfaPage from "./routes/security-mfa/page"
 import MfaGuardWidget, {
   config as mfaGuardWidgetConfig,
+  installMfaFetchInterceptor,
 } from "./widgets/mfa-guard-widget"
+
+// Install fetch interceptor at app boot (before React Router shell loaders run)
+if (typeof window !== "undefined") {
+  installMfaFetchInterceptor()
+}
 
 const plugin: {
   widgetModule: { widgets: Array<{ Component: any; zone: string[] }> }

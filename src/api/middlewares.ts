@@ -11,15 +11,18 @@ import {
 } from "../utils/config"
 import { getAuthenticatedUserId, getMfaService, handleMfaError } from "./helpers"
 
-const ADMIN_EXACT_ALLOWLIST = new Set([
+const ADMIN_READ_ONLY_ALLOWLIST = new Set([
   "/admin/users/me",
   "/admin/feature-flags",
+  "/admin/stores",
   "/admin/mfa/status",
 ])
 
-function isAllowlistedPath(pathname: string): boolean {
+function isAllowlistedPath(pathname: string, method = "GET"): boolean {
   const clean = pathname.split("?")[0].replace(/\/+$/, "") || "/"
-  if (ADMIN_EXACT_ALLOWLIST.has(clean)) return true
+  if (method.toUpperCase() === "GET" && ADMIN_READ_ONLY_ALLOWLIST.has(clean)) {
+    return true
+  }
   if (clean.startsWith("/auth/mfa")) return true
   if (clean === "/auth/session") return true
   return false
@@ -32,7 +35,7 @@ function createMandatoryMfaGuard() {
     next: MedusaNextFunction
   ) => {
     const pathname = req.originalUrl || req.path || ""
-    if (isAllowlistedPath(pathname)) {
+    if (isAllowlistedPath(pathname, req.method)) {
       return next()
     }
 

@@ -4,7 +4,7 @@ import React, { useEffect } from "react"
 const INTERCEPTOR_FLAG = "__hectasquareAdminMfaFetchPatched"
 const MFA_ROUTE = "/app/security-mfa"
 
-function installMfaFetchInterceptor() {
+export function installMfaFetchInterceptor() {
   if (typeof window === "undefined") return
   const w = window as any
   if (w[INTERCEPTOR_FLAG]) return
@@ -24,7 +24,7 @@ function installMfaFetchInterceptor() {
           body?.code === "MFA_REQUIRED" ||
           body?.code === "MFA_ENROLLMENT_REQUIRED"
         ) {
-          window.location.assign(MFA_ROUTE)
+          window.location.replace(MFA_ROUTE)
         }
       } catch {
         // Non-JSON 403 response; ignore

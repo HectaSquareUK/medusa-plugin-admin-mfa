@@ -3,15 +3,17 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const http_1 = require("@medusajs/framework/http");
 const config_1 = require("../utils/config");
 const helpers_1 = require("./helpers");
-const ADMIN_EXACT_ALLOWLIST = new Set([
+const ADMIN_READ_ONLY_ALLOWLIST = new Set([
     "/admin/users/me",
     "/admin/feature-flags",
+    "/admin/stores",
     "/admin/mfa/status",
 ]);
-function isAllowlistedPath(pathname) {
+function isAllowlistedPath(pathname, method = "GET") {
     const clean = pathname.split("?")[0].replace(/\/+$/, "") || "/";
-    if (ADMIN_EXACT_ALLOWLIST.has(clean))
+    if (method.toUpperCase() === "GET" && ADMIN_READ_ONLY_ALLOWLIST.has(clean)) {
         return true;
+    }
     if (clean.startsWith("/auth/mfa"))
         return true;
     if (clean === "/auth/session")
@@ -21,7 +23,7 @@ function isAllowlistedPath(pathname) {
 function createMandatoryMfaGuard() {
     return async (req, res, next) => {
         const pathname = req.originalUrl || req.path || "";
-        if (isAllowlistedPath(pathname)) {
+        if (isAllowlistedPath(pathname, req.method)) {
             return next();
         }
         const auth = req.auth_context;

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.config = void 0;
+exports.installMfaFetchInterceptor = installMfaFetchInterceptor;
 const admin_sdk_1 = require("@medusajs/admin-sdk");
 const react_1 = require("react");
 const INTERCEPTOR_FLAG = "__hectasquareAdminMfaFetchPatched";
@@ -22,7 +23,7 @@ function installMfaFetchInterceptor() {
                 const body = await cloned.json();
                 if (body?.code === "MFA_REQUIRED" ||
                     body?.code === "MFA_ENROLLMENT_REQUIRED") {
-                    window.location.assign(MFA_ROUTE);
+                    window.location.replace(MFA_ROUTE);
                 }
             }
             catch {

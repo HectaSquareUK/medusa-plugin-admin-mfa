@@ -42,6 +42,10 @@ const page_1 = __importDefault(require("./routes/security-mfa/page"));
 exports.SecurityMfaPage = page_1.default;
 const mfa_guard_widget_1 = __importStar(require("./widgets/mfa-guard-widget"));
 exports.MfaGuardWidget = mfa_guard_widget_1.default;
+// Install fetch interceptor at app boot (before React Router shell loaders run)
+if (typeof window !== "undefined") {
+    (0, mfa_guard_widget_1.installMfaFetchInterceptor)();
+}
 const plugin = {
     widgetModule: {
         widgets: [
