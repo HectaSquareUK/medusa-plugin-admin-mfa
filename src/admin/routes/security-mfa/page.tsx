@@ -288,16 +288,19 @@ const SecurityMfaPage = () => {
 
   if (loading && !status) {
     return (
-      <Container className="p-8 max-w-2xl mx-auto">
-        <Text className="text-ui-fg-subtle">Loading security status...</Text>
-      </Container>
+      <div className="fixed inset-0 z-50 bg-ui-bg-subtle overflow-y-auto flex items-center justify-center p-4">
+        <Container className="p-8 w-full max-w-2xl shadow-elevation-card-rest">
+          <Text className="text-ui-fg-subtle">Loading security status...</Text>
+        </Container>
+      </div>
     )
   }
 
   // State 2: One-time recovery codes display
   if (oneTimeCodes && oneTimeCodes.length > 0) {
     return (
-      <Container className="p-8 max-w-2xl mx-auto space-y-6">
+      <div className="fixed inset-0 z-50 bg-ui-bg-subtle overflow-y-auto flex items-center justify-center p-4">
+      <Container className="p-8 w-full max-w-2xl shadow-elevation-card-rest space-y-6">
         <div className="space-y-2">
           <Badge color="green">2FA Active</Badge>
           <Heading level="h1">Save Your Recovery Codes</Heading>
@@ -354,13 +357,15 @@ const SecurityMfaPage = () => {
           Continue to Dashboard
         </Button>
       </Container>
+      </div>
     )
   }
 
   // State 1: Mandatory Enrollment (QR + secret + 6-digit verify)
   if (status && !status.enrolled) {
     return (
-      <Container className="p-8 max-w-2xl mx-auto space-y-6">
+      <div className="fixed inset-0 z-50 bg-ui-bg-subtle overflow-y-auto flex items-center justify-center p-4">
+      <Container className="p-8 w-full max-w-2xl shadow-elevation-card-rest space-y-6">
         <div className="space-y-2">
           <Badge color="orange">Required</Badge>
           <Heading level="h1">Set Up Two-Factor Authentication</Heading>
@@ -449,6 +454,7 @@ const SecurityMfaPage = () => {
           </div>
         </form>
       </Container>
+      </div>
     )
   }
 
@@ -457,7 +463,8 @@ const SecurityMfaPage = () => {
     const isLocked =
       status.locked_until && new Date(status.locked_until).getTime() > Date.now()
     return (
-      <Container className="p-8 max-w-lg mx-auto space-y-6">
+      <div className="fixed inset-0 z-50 bg-ui-bg-subtle overflow-y-auto flex items-center justify-center p-4">
+      <Container className="p-8 w-full max-w-lg shadow-elevation-card-rest space-y-6">
         <div className="space-y-2">
           <Badge color={isLocked ? "red" : "blue"}>
             {isLocked ? "Account Locked" : "Verification Required"}
@@ -539,6 +546,7 @@ const SecurityMfaPage = () => {
           </Button>
         </div>
       </Container>
+      </div>
     )
   }
 
